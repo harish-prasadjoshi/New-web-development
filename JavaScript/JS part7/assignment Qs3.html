@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Qs3. What is the output of the following code.</p><br>
+    <p>Ans:
+        After a delay of 1 second, undefined is logged to the console.
+        While the setTimeout() function uses the object.logMessage as a callback, still, itinvokes 
+        object.logMessage as a regular function, rather than a method. 
+        And during a regular function invocation this equals the global object, which is a window in the case of the browser environment. 
+        That's why console.log(this.message) inside logMessage method logs window.message, which is undefined.
+    </p>
+    <script src="assignment Qs3.js"></script>
+</body>
+</html>

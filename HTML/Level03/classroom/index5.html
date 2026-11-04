@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/server">
+        <input type="checkbox" id="age" name="age" checked>
+        <label for="age">i am 18+</label>
+        <div>
+            <input type="radio" name="fruit" id="apple" />
+            <label for="apple">apple</label>
+             <input type="radio" name="fruit" id="mango" />
+            <label for="mango">mango</label>
+             <input type="radio" name="fruit" id="orange" />
+            <label for="orange">orange</label>
+        </div>
+        <div>
+            Chose your subjects:
+            <input type="checkbox" id="math" name="subjects" value="math"/>
+            <label for="math">math</label>
+            <input type="checkbox" id="science" name="subjects" value="science"/>
+            <label for="math">science</label>
+            <input type="checkbox" id="english" name="subjects" value="english"/>
+            <label for="math">english</label>
+        </div>
+        <div>
+            Chose your profession:
+            <select name="profession" id="profession">
+                <option> select your option</option>
+                <option value="student">student</option>
+                 <option value="developer">developer</option>
+            </select>
+        </div>
+        <div>
+            <label for="vol">select your volume</label>
+            <input type="range" id="vol" min="0" max="100" name="vol" step="10" value="50">
+            <button>submit</button>
+        </div>
+        <div>
+            <label for="feedback">Please give your valuable feedback :</label>
+            <textarea id="feedback" name="feedback" rows="15" placeholder="enter your feedbackS"></textarea>
+            <button>submit</button>
+        </div>
+
+    </form>
+
+</body>
+</html>
