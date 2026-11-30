@@ -15,7 +15,15 @@ app.get("/", (req, res) => {
 
 app.get("/:username/:id", (req, res) => {
     let {username, id} = req.params;
-    res.send(`welcome to the page of @${username}.`);
+    let htmlStr = `<h1>welcome to the page of @${username}!</h1>`;
+});
+
+app.get("/search", (req, res) => {
+    let {q} = req.query;
+    if (!q) {
+        res.send("<h1>nothing searched</h1>");
+    }
+    res.send(`<h1> search results  for query: ${q}</h1>`);
 });
 
 
