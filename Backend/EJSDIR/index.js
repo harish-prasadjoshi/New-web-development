@@ -12,9 +12,15 @@ app.get('/', (req, res) => {
 });
 
 app.get("/ig/:username", (req, res) => {
-    const followers = ["adam", "steve", "jake", "mike"];
     let { username } = req.params;
-    res.render("instagram.ejs", { username, followers });
+    const instaData = require("./data.json");
+    const data = instaData[username];
+    if(data) {
+        res.render("instagram.ejs", { data });
+    } else {
+        res.render("error.ejs");
+    }
+    
 });
 
 app.get('/hello', (req, res) => {
