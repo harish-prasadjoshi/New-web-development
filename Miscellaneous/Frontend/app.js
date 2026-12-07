@@ -1,40 +1,27 @@
-// function PersonMaker(name, age) {
-//     const person = {
-//         name: name,
-//         age: age,
-//         talk() {
-//             console.log(`Hi, my name is ${this.name}`);
-//         },
-//     };
-
-//     return person;
-// }
-
-
-//Constructors - doesn't return anything & start with a capital letter
-// function Person(name, age) {
-//     this.name = name;
-//     this.age = age;
-//     console.log(this);
-// }
-
-// Person.prototype.talk = function () {
-//     console.log(`Hi, my name is ${this.name}`);
-// };
-
-
 class Person {
     constructor(name, age) {
+        console.log("Person class constructor");
         this.name = name;
         this.age = age;
     }
-
     talk() {
-        console.log(`Hi, my name is ${this.name}`);
+        console.log(`Hi, I am ${this.name}`);
+    }
+}
+
+class Student extends Person {
+    constructor(name, age, marks) {
+        console.log("Student class constructor");
+        super(name, age); // Call the parent class constructor
+        this.marks = marks;
     }
 
 }
 
 
-let p1 = new Person("John", 30);
-let p2 = new Person("Jane", 25);
+class Teacher extends Person {
+    constructor(name, age, subject) {
+        super(name, age); // Call the parent class constructor
+        this.subject = subject;
+    }
+}
