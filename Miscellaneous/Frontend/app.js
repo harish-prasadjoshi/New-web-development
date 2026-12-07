@@ -1,10 +1,14 @@
-let arr1 = [1, 2, 3,];
-let arr2 = [1, 2, 3,];
+function PersonMaker(name, age) {
+    const person = {
+        name: name,
+        age: age,
+        talk() {
+            console.log(`Hi, my name is ${this.name}`);
+        },
+    };
 
-arr1.sayHello = () => {
-    console.log("hello!, i am arr");
-};
+    return person;
+}
 
-arr2.sayHello = () => {
-    console.log("hello!, i am arr2");
-};
+let p1 = PersonMaker("John", 30); //copy
+let p2 = PersonMaker("Jane", 25); //copy
