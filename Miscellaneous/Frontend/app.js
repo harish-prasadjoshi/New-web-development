@@ -1,27 +1,35 @@
-class Person {
-    constructor(name, age) {
-        console.log("Person class constructor");
+class Mammal {  //base class / parent class
+    constructor() {
+        this.type = "warm-blooded";
+    }
+
+    eat() {
+        console.log("I am eating.");
+    }
+}
+
+class Dog extends Mammal { //derived class / child class
+    constructor(name) {
+        super();
         this.name = name;
-        this.age = age;
     }
-    talk() {
-        console.log(`Hi, I am ${this.name}`);
+
+    bark() {
+        console.log("Wooff..");
+    }
+
+    eat() {
+        console.log("dog is eating.");
     }
 }
 
-class Student extends Person {
-    constructor(name, age, marks) {
-        console.log("Student class constructor");
-        super(name, age); // Call the parent class constructor
-        this.marks = marks;
+class Cat extends Mammal { //derived class / child class
+    constructor(name) {
+        super();
+        this.name = name;
     }
 
-}
-
-
-class Teacher extends Person {
-    constructor(name, age, subject) {
-        super(name, age); // Call the parent class constructor
-        this.subject = subject;
+    meow() {
+        console.log("Meoww..");
     }
 }
