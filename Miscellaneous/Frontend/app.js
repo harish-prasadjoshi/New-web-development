@@ -1,14 +1,27 @@
-function PersonMaker(name, age) {
-    const person = {
-        name: name,
-        age: age,
-        talk() {
-            console.log(`Hi, my name is ${this.name}`);
-        },
-    };
+// function PersonMaker(name, age) {
+//     const person = {
+//         name: name,
+//         age: age,
+//         talk() {
+//             console.log(`Hi, my name is ${this.name}`);
+//         },
+//     };
 
-    return person;
+//     return person;
+// }
+
+
+//Constructors - doesn't return anything & start with a capital letter
+function Person(name, age) {
+    this.name = name;
+    this.age = age;
+    console.log(this);
 }
 
-let p1 = PersonMaker("John", 30); //copy
-let p2 = PersonMaker("Jane", 25); //copy
+Person.prototype.talk = function () {
+    console.log(`Hi, my name is ${this.name}`);
+};
+
+
+let p1 = new Person("John", 30);
+let p2 = new Person("Jane", 25);
