@@ -2,6 +2,8 @@ const express = require('express');
 const app = express();
 const port = 3000;
 const path = require("path");
+const { v4: uuidv4 } = require('uuid');
+
 
 app.use(express.urlencoded({ extended: true }));
 
@@ -12,16 +14,19 @@ app.use(express.static(path.join(__dirname, "public")));
 
 let posts = [
     {
+        id: uuidv4(),
         username:  "harishprasadjoshi",
         content: "I love coding"
     },
 
     {
+        id: uuidv4(),
         username:  "janbipant",
         content: "Hard work is the key to success"
     },
 
     {
+        id: uuidv4(),
         username:  "aratipant",
         content: "I got selected for my dream job"
     },
@@ -37,8 +42,17 @@ app.get("/posts/new", (req, res) => {
 
 app.post("/posts", (req, res) => {
     let { username, content } = req.body;
-    posts.push({ username, content });
+    let id = uuidv4();
+    posts.push({ id, username, content });
     res.redirect("/posts");
+});
+
+app.get("/posts/:id", (req, res) => {
+    let { id } = req.params;
+    console.log(id);
+    let post = posts.find((p) => id === p.id );
+    res.render("show.ejs", { post });
+    
 });
 
 app.listen(port, () => {
