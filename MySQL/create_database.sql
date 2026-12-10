@@ -44,3 +44,45 @@ VALUES
 
 SELECT * FROM post;
 
+SELECT *
+FROM user
+WHERE followers >= 200;
+
+SELECT name, age
+FROM user
+WHERE age < 16;
+
+SELECT name, age
+FROM user
+WHERE age + 1 = 18;
+
+SELECT name, age, followers
+FROM user
+WHERE age > 15 AND followers > 200;
+
+SELECT name, age, followers
+FROM user
+WHERE age > 15 OR followers > 200;
+
+SELECT name, age, followers
+FROM user
+WHERE age BETWEEN 15 AND 17;
+
+
+SELECT name, email, followers
+FROM user
+WHERE email IN ("donald@gmail.com", "bob123@gmail.com", "abcd@gmail.com");
+
+INSERT into user
+(id, age, name, email, followers, following)
+VALUES
+(5, 14, "eve", "eve@yahoo.in", 400, 145),
+(6, 16, "farah", "farah@gmail.com", 10000, 1000);
+
+SELECT name, age, email
+FROM user
+WHERE age IN (14, 16);
+
+SELECT name, age, email
+FROM user
+WHERE age NOT IN (14, 16);
