@@ -163,3 +163,7 @@ INSERT into user
 VALUES
 (7, "gemini", "gem@yahoo.in", 120);
 
+DROP TABLE post;
+
+TRUNCATE TABLE user;
+
