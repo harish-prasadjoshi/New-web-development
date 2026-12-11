@@ -130,3 +130,9 @@ SELECT * FROM user;
 
 SET SQL_SAFE_UPDATES = 0;
 
+DELETE FROM user
+WHERE age = 14;
+
+DELETE FROM post
+WHERE user_id = 1;
+
