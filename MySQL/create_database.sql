@@ -95,3 +95,21 @@ LIMIT 2;
 SELECT name, age, followers
 FROM user
 ORDER BY followers ASC;
+
+SELECT max(followers)
+FROM user;
+
+
+SELECT min(age)
+FROM user;
+
+SELECT count(age)
+FROM user
+WHERE age = 14;
+
+SELECT sum(followers)
+FROM user;
+
+SELECT avg(age)
+FROM user;
+
