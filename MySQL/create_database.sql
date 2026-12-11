@@ -122,3 +122,11 @@ FROM user
 GROUP BY age
 HAVING max(followers) > 200;
 
+UPDATE user
+SET followers = 600
+WHERE age = 16;
+
+SELECT * FROM user;
+
+SET SQL_SAFE_UPDATES = 0;
+
