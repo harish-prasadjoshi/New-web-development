@@ -86,3 +86,8 @@ WHERE age IN (14, 16);
 SELECT name, age, email
 FROM user
 WHERE age NOT IN (14, 16);
+
+SELECT name, age, email
+FROM user
+WHERE age >14
+LIMIT 2;
