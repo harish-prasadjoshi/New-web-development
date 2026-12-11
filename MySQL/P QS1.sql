@@ -27,3 +27,34 @@ VALUES
 (9, "divya", "physics", 75000);
 
 SELECT * FROM teacher;
+
+/* Practice QS
+- Select teacher whose salary is more than 55k
+- Rename the salary column of teacher table to ctc
+- Update salary of all teachers by giving them an increment of 25%
+- Add a new column for teacher called city. The default city should be "Gurgaon"
+- Delete the salary column from teacher table */
+
+SELECT * FROM teacher
+WHERE salary > 55000;
+
+ALTER TABLE teacher
+CHANGE COLUMN salary ctc INT;
+
+SET SQL_SAFE_UPDATES = 0;
+
+UPDATE teacher
+SET ctc = ctc + ctc * 0.25;
+
+ALTER TABLE teacher
+ADD COLUMN city VARCHAR(50) DEFAULT "Gurgaon";
+
+ALTER TABLE teacher
+DROP COLUMN ctc;
+
+SELECT * FROM teacher;
+
+
+
+
+
