@@ -136,3 +136,30 @@ WHERE age = 14;
 DELETE FROM post
 WHERE user_id = 1;
 
+ALTER TABLE user
+ADD COLUMN city VARCHAR(25) DEFAULT "Delhi";
+
+ALTER TABLE user
+DROP COLUMN age;
+
+ALTER TABLE user
+RENAME TO instaUser;
+
+SELECT * FROM instaUser;
+
+ALTER TABLE instaUser
+RENAME TO user;
+
+ALTER TABLE user
+CHANGE COLUMN followers subs INT DEFAULT 0;
+
+ALTER TABLE user
+MODIFY subs INT DEFAULT 5;
+
+SELECT * FROM user;
+
+INSERT into user
+(id, name, email, following)
+VALUES
+(7, "gemini", "gem@yahoo.in", 120);
+
