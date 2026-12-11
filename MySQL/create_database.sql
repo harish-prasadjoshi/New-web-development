@@ -113,3 +113,7 @@ FROM user;
 SELECT avg(age)
 FROM user;
 
+SELECT age, max(followers)
+FROM user
+GROUP BY age;
+
