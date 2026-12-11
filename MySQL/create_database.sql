@@ -91,3 +91,7 @@ SELECT name, age, email
 FROM user
 WHERE age >14
 LIMIT 2;
+
+SELECT name, age, followers
+FROM user
+ORDER BY followers ASC;
