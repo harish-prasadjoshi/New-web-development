@@ -8,15 +8,18 @@ const connection = mysql.createConnection({
     password: "tree"
 });
 
-let q = "SHOW TABLES";
+
+//Inserting New Data
+let q = "INSERT INTO user (id, username, email, password) VALUES ?";
+let users = [ 
+    ["123b", "123_newuserb", "abc@gamil.comb", "abcb"],
+    ["123c", "123_newuserc", "abc@gamil.comc", "abcc"]
+];
 
 try {
-    connection.query(q, (err, result) => {
+    connection.query(q, [users],(err, result) => {
         if(err) throw err;
         console.log(result);
-        console.log(result.length);
-        console.log(result[0]);
-        console.log(result[1]);
     });
 } catch (err) {
     console.log(err);
