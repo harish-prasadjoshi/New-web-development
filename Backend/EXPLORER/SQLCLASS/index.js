@@ -23,31 +23,41 @@ let getRandomUser = () => {
     ];
 };
 
+//Home Route
 app.get("/", (req, res) => {
     let q = `SELECT count(*) FROM user`;
     try {
-    connection.query(q, (err, result) => {
-        if(err) throw err;
-        let count = result[0]["count(*)"];
-        res.render("home.ejs", {count});
-    });
-} catch (err) {
-    console.log(err);
-    res.send("some error in DB");
-}
+        connection.query(q, (err, result) => {
+            if(err) throw err;
+            let count = result[0]["count(*)"];
+            res.render("home.ejs", {count});
+        });
+    }catch (err) {
+        console.log(err);
+        res.send("some error in DB");
+    }
 });
+
+//Show Route
+app.get("/user", (re, res) => {
+    let q = `SELECT * FROM user`;
+
+        try {
+        connection.query(q, (err, result) => {
+            if(err) throw err;
+            
+            console.log(result);
+            res.send(result);
+        });
+    }catch (err) {
+        console.log(err);
+        res.send("some error in DB");
+    }
+});
+
 
 app.listen("3000", () => {
     console.log("server is listening to port 3000");
 });
 
-// try {
-//     connection.query(q, [data],(err, result) => {
-//         if(err) throw err;
-//         console.log(result);
-//     });
-// } catch (err) {
-//     console.log(err);
-// }
 
-// connection.end();
