@@ -43,11 +43,9 @@ app.get("/user", (re, res) => {
     let q = `SELECT * FROM user`;
 
         try {
-        connection.query(q, (err, result) => {
+        connection.query(q, (err, users) => {
             if(err) throw err;
-            
-            console.log(result);
-            res.send(result);
+            res.render("showusers.ejs", {users});
         });
     }catch (err) {
         console.log(err);
