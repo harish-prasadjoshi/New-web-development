@@ -18,13 +18,21 @@ const userSchema = new mongoose.Schema({
 
 const User = mongoose.model("User", userSchema);
 
-User.findById("6b33329c4c4a388d2c44b7f2")
+User.findOneAndUpdate({name: "Bruce" }, { age : 42 }, {new: true})
     .then((res) => {
         console.log(res);
     })
     .catch((err) => {
         console.log(err);
     });
+
+// User.findById("6b33329c4c4a388d2c44b7f2")
+//     .then((res) => {
+//         console.log(res);
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
 
 // User.insertMany([
 //     {name: "Tony", email: "tony@gmail.com", age: 50},
