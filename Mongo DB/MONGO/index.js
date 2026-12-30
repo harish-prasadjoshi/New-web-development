@@ -18,13 +18,17 @@ const userSchema = new mongoose.Schema({
 
 const User = mongoose.model("User", userSchema);
 
-User.findOneAndUpdate({name: "Bruce" }, { age : 42 }, {new: true})
-    .then((res) => {
-        console.log(res);
-    })
-    .catch((err) => {
-        console.log(err);
-    });
+User.findByIdAndDelete("6b333c69ffeecb419edb4dfc").then((res) => {
+    console.log(res);
+});
+
+// User.findOneAndUpdate({name: "Bruce" }, { age : 42 }, {new: true})
+//     .then((res) => {
+//         console.log(res);
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
 
 // User.findById("6b33329c4c4a388d2c44b7f2")
 //     .then((res) => {
